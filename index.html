@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>员工自评收集</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部导航 -->
+    <header class="top-bar">
+      <div class="logo">📋 员工自评</div>
+      <a href="admin.html" class="admin-link">管理员入口 ›</a>
+    </header>
+
+    <!-- 填写页面 -->
+    <main class="container">
+      <!-- 状态提示 -->
+      <div id="status-banner" class="banner banner-success hidden">
+        <span id="banner-text"></span>
+        <button onclick="closeBanner()" class="banner-close">✕</button>
+      </div>
+
+      <!-- 表单卡片 -->
+      <section class="card">
+        <h1 id="form-title" class="title">填写自评信息</h1>
+        <p id="form-subtitle" class="subtitle">请如实填写，您的信息仅对发布者可见 🔒</p>
+
+        <form id="eval-form" onsubmit="return false;">
+          <div class="form-item">
+            <label class="label">姓名 <span class="req">*</span></label>
+            <input type="text" id="name" class="input" placeholder="请输入您的真实姓名" maxlength="20" required>
+          </div>
+
+          <div class="form-item">
+            <label class="label">加入公司时间 <span class="req">*</span></label>
+            <input type="date" id="joinDate" class="input" required>
+          </div>
+
+          <div class="form-item">
+            <label class="label">Leader 姓名 <span class="req">*</span></label>
+            <input type="text" id="leaderName" class="input" placeholder="请输入直属 Leader 的姓名" maxlength="20" required>
+          </div>
+
+          <div class="form-item">
+            <label class="label">自评分值 <span class="req">*</span> <span class="score-val" id="score-val">80 分</span></label>
+            <input type="range" id="score" class="slider" min="0" max="100" value="80">
+            <div class="slider-bar"><div class="slider-fill" id="slider-fill"></div></div>
+            <div class="hint">请在 0-100 分之间给自己打分</div>
+          </div>
+
+          <div class="form-item">
+            <label class="label">自我评价 <span class="req">*</span> <span class="char-count" id="char-count">0/500</span></label>
+            <textarea id="selfEvaluation" class="textarea" placeholder="请简要描述您对自己工作表现的评价、亮点、不足等..." maxlength="500" required></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-primary">提交信息</button>
+          <button type="button" id="save-btn" class="btn-secondary hidden">保存修改</button>
+        </form>
+      </section>
+
+      <!-- 隐私提示 -->
+      <section class="privacy">
+        <p>🔒 安全机制：每个表单链接独立，仅持有链接和发布者可查看内容</p>
+        <p>📎 您的数据仅保存在腾讯云，不会用于其他用途</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
