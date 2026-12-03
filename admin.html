@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>管理员后台 - 员工自评收集</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部导航 -->
+    <header class="top-bar admin-header">
+      <div class="logo">📊 管理员后台</div>
+      <div id="logout-area" class="hidden">
+        <a href="#" onclick="logout(); return false;" class="admin-link">退出</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 未登录：密码弹窗 -->
+      <div id="login-modal" class="modal-overlay">
+        <div class="modal">
+          <h2 class="modal-title">🔐 管理员登录</h2>
+          <p class="modal-desc">请输入管理员密码以查看全部记录</p>
+          <input type="password" id="admin-pwd" class="modal-input" placeholder="管理员密码" autocomplete="off">
+          <button class="btn-primary" id="login-btn">登 录</button>
+          <p style="text-align:center; margin-top:16px; font-size:12px; color:#aaa;">
+            忘记密码？联系发布者重置
+          </p>
+        </div>
+      </div>
+
+      <!-- 已登录：管理页面 -->
+      <div id="admin-content" class="hidden">
+        <!-- 统计 -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-num" id="stat-total">-</span>
+            <span class="stat-label">总人数</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-avg">-</span>
+            <span class="stat-label">平均分</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-today">-</span>
+            <span class="stat-label">今日更新</span>
+          </div>
+        </div>
+
+        <!-- 导出按钮 -->
+        <button class="btn-primary export-btn" onclick="exportCSV()">📊 导出全部 CSV</button>
+
+        <!-- 搜索 -->
+        <input type="text" id="admin-search" class="search-input" placeholder="🔍 搜索姓名或 Leader..." oninput="renderList()">
+
+        <!-- 列表 -->
+        <div id="records-list" class="records-list">
+          <div class="empty-state">
+            <div class="icon">📋</div>
+            <div>加载中...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 详情弹窗（独立于 admin-content，避免被 .hidden 连带隐藏） -->
+      <div id="detail-modal" class="modal-overlay hidden">
+        <div style="width:100%; max-width:520px;">
+          <button class="btn-secondary" style="margin-bottom:12px;" onclick="closeDetail()">← 返回列表</button>
+          <div id="detail-content"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
